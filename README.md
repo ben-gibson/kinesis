@@ -44,7 +44,7 @@ docs — the docs describe mainline.
 
 | # | Layer | Indicator | |
 | --- | --- | --- | --- |
-| 0 | Base | off | brackets on combos, sticky mods, Delete on shifted backspace |
+| 0 | Base | off | brackets on combos, sticky mods, Delete on shifted backspace, one route each to Tab/Esc/Cmd |
 | 1 | Kp | white | stock Kinesis keypad, untouched |
 | 2 | Fn | blue | F1–F12, plus media and brightness |
 | 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight |
@@ -104,6 +104,21 @@ Three things about `quick-release` that are easy to get wrong:
 - **Hyper gets its own instance** (`&skh`) with a 2 s fuse rather than 1 s. It is
   a window-manager chord, not a typing modifier; you are usually thinking about
   where the window goes.
+
+### One route to Tab, Esc and Cmd
+
+Same reasoning as the brackets, applied to the keys that had two homes. The
+stock ones are blanked so the fingers have to take the new ones:
+
+| Key | Blanked | Use instead |
+| --- | --- | --- |
+| Tab | left pinky, position 14 | left thumb, position 66 |
+| Esc | left pinky, position 28 | inner column beside `T`, position 20 |
+| Cmd | both upper thumb keys, positions 36 and 37 | sticky Cmd on the bottom row, position 64 |
+
+All four are `&none` rather than removed, so they are easy to put back one at a
+time if a habit refuses to form. The keypad layer still has the stock Tab and
+Esc, but nothing reaches it by accident.
 
 ### Media, on the Fn layer
 
@@ -327,7 +342,9 @@ The combos and the sticky behaviour are the whole point, so test those:
 - All six bracket combos fire — `R`+`T` → `(`, `H`+`J` → `]`, and so on.
 - Type *start* and *part* at speed. No stray `(`. This is `require-prior-idle-ms`
   doing its job and it is the one number most likely to need tuning.
-- Positions 20 and 21, the inner columns beside `T` and `Y`, are dead.
+- The pinky Tab and Esc (14 and 28) and both upper thumb Cmd keys (36 and 37)
+  are dead. Tab, Esc and Cmd still work from the thumb, the inner column and the
+  bottom row.
 - Tap sticky shift, then type `abc` quickly → `Abc`. `ABC` means `quick-release`
   did not take.
 - Tap sticky shift, wait a second, type `a` → `a`. The fuse works.

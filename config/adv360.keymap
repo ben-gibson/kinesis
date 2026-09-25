@@ -142,12 +142,17 @@
     // second route, and a second route is exactly what stopped the old symbol
     // layer from becoming muscle memory — so they were blanked, and now carry
     // the two things that had no home at all: the nav layer and key repeat.
+    //
+    // Same logic for the stock Tab and Esc on the left pinky (14 and 28) and the
+    // Cmd on each upper thumb key (36 and 37): all blanked, so the only routes
+    // left are thumb Tab, inner-column Esc and sticky Cmd on the bottom row.
+    // With a fallback in reach the fingers never switch.
     default_layer {
       display-name = "Base";
       bindings = <
         &kp EQUAL &kp N1    &kp N2                &kp N3    &kp N4    &kp N5 &tog 1                                                            &mo 3      &kp N6 &kp N7 &kp N8    &kp N9  &kp N0   &kp MINUS
-        &kp TAB   &kp Q     &kp W                 &kp E     &kp R     &kp T  &kp ESC                                                           &key_repeat &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSLH
-        &kp ESC   &kp A     &kp S                 &kp D     &kp F     &kp G  &mo 4            &skq LCTRL &kp LGUI &kp LGUI  &skq LCTRL         &caps_word &kp H  &kp J  &kp K     &kp L   &kp SEMI &kp SQT
+        &none     &kp Q     &kp W                 &kp E     &kp R     &kp T  &kp ESC                                                           &key_repeat &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSLH
+        &none     &kp A     &kp S                 &kp D     &kp F     &kp G  &mo 4            &skq LCTRL &none    &none     &skq LCTRL         &caps_word &kp H  &kp J  &kp K     &kp L   &kp SEMI &kp SQT
         &skq LSHFT &kp Z    &kp X                 &kp C     &kp V     &kp B                             &kp HOME &kp PG_UP                                &kp N  &kp M  &kp COMMA &kp DOT &kp FSLH &skq RSHFT
         &mo 2     &kp GRAVE &skh LS(LC(LA(LGUI))) &skq LALT &skq LGUI                &bspc_del &kp TAB  &kp END  &kp PG_DN &kp ENTER &kp SPACE            &kp LEFT &kp DOWN &kp UP  &kp RIGHT        &mo 2
       >;
@@ -202,8 +207,8 @@
     // That key and the duplicate Esc were swapped on 2026-09-12, on trial: all
     // three left inner-column keys sit in one column, and this one is on the
     // home row where the one above it is a reach. A key you hold belongs on the
-    // home row; a key you tap can afford the reach, and Esc is duplicated on
-    // the pinky anyway. Revert by swapping them back if it does not settle.
+    // home row; a key you tap can afford the reach. Revert by swapping them
+    // back if it does not settle.
     //
     // No plain arrows here on purpose. They already have dedicated keys on the
     // base layer, and duplicating them would be the same mistake the symbol

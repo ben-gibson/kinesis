@@ -47,7 +47,9 @@ LAYER_META = [
      "blurb": "Nothing held. Brackets come from the combos drawn between the "
               "keys, which is why no key carries one. The left inner column "
               "holds Esc over the nav layer; the right one repeats the last "
-              "key."},
+              "key. The stock pinky Tab and Esc and the thumb Cmd keys are "
+              "blank on purpose: Tab is on the thumb, Cmd is sticky on the "
+              "bottom row."},
     {"name": "Keypad", "accent": "--l1", "led": "white",
      "blurb": "Stock Kinesis keypad layer, untouched. Toggled from the key "
               "above 5."},
