@@ -44,7 +44,7 @@ docs — the docs describe mainline.
 
 | # | Layer | Indicator | |
 | --- | --- | --- | --- |
-| 0 | Base | off | brackets on combos, sticky mods, Delete on shifted backspace, one route each to Tab/Esc/Cmd |
+| 0 | Base | off | brackets on combos, sticky mods, one route each to Tab/Esc/Cmd |
 | 1 | Kp | white | stock Kinesis keypad, untouched |
 | 2 | Fn | blue | F1–F12, plus media and brightness |
 | 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight |
@@ -177,14 +177,11 @@ column; the nav key was moved down to the home row on 2026-09-12, swapping with
 the duplicate Esc, on the principle that a key you *hold* belongs on the home row
 and a key you *tap* can afford the reach. Swap them back to revert.
 
-### Delete, and the repeat key
+### The repeat key
 
-Delete had no key on the base layer at all — not moved, missing. It was lost when
-Tab took the thumb position it used to occupy and survived only on the keypad
-layer, so in practice the board could not delete forwards. A mod-morph on
-Backspace recovers it for nothing: **Backspace normally, Delete when shifted.**
-It composes with sticky shift rather than fighting it — tap shift, tap
-backspace, never holding two keys.
+Backspace is plain Backspace. It used to send Delete when shifted, but with
+sticky shift that fired by accident far more often than on purpose, so it went.
+Forward delete is back to living only on the keypad layer.
 
 `&key_repeat`, on the inner column beside `Y`, resends the last keycode *with
 its modifiers*. That turns an awkward chord into one chord plus however many
