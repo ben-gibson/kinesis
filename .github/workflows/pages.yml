@@ -35,9 +35,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # ubuntu-latest ships Python 3, and the generator is stdlib-only, so
-      # no setup-python: one less third-party action in a job holding an
-      # id-token.
       - name: Render keymap.html
         run: python3 tools/keymap-page.py
       - name: Assemble site
