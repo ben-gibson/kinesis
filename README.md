@@ -47,7 +47,7 @@ docs — the docs describe mainline.
 | 0 | Base | off | brackets on combos, sticky mods, one route each to Tab/Esc/Cmd |
 | 1 | Kp | white | stock Kinesis keypad, untouched |
 | 2 | Fn | blue | F1–F12, plus media and brightness |
-| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight |
+| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight — plus Lock |
 | 4 | Nav | red | word and line motions |
 
 Indicator is the colour the board's own layer LED shows, which is the only
@@ -177,6 +177,14 @@ column; the nav key was moved down to the home row on 2026-09-12, swapping with
 the duplicate Esc, on the principle that a key you *hold* belongs on the home row
 and a key you *tap* can afford the reach. Swap them back to revert.
 
+### Lock
+
+Mod + `Q` sends ⌃⌘Q, which is macOS **Lock Screen** — not sleep; real sleep is
+⌥⌘⏏. Mod is held on the right half and `Q` is on the left, so it takes both
+hands and cannot fire mid-typing, and `Q` is the same letter as the shortcut, so
+there is nothing new to remember. It lives on Mod because Mod is already where
+the keys you never want to hit by accident are.
+
 ### The repeat key
 
 Backspace is plain Backspace. It used to send Delete when shifted, but with
@@ -193,8 +201,9 @@ to live.
 
 ## The layer map page
 
-`keymap.html` draws all four layers on a board you can click through. Open it
-straight off disk — one file, no libraries, no build step. Hovering a key shows
+`keymap.html` draws all five layers on a board you can click through. Open it
+straight off disk — one file, no libraries, no build step — or at
+**https://ben-gibson.github.io/kinesis/**, which needs no checkout at all. Hovering a key shows
 the raw binding behind it. `⌘P` gives one layer per A4 page.
 
 It is generated, not hand-written, so it cannot drift from the layout:
@@ -204,6 +213,13 @@ It is generated, not hand-written, so it cannot drift from the layout:
 ```
 
 Run it after editing `config/adv360.keymap` and commit what changes.
+
+The hosted copy is published by `.github/workflows/pages.yml` on every push to
+`V3.0` that touches the keymap, `info.json` or `tools/`. It runs the generator
+itself rather than serving the committed file, so the hosted page is right even
+if the local regenerate was forgotten. It needs Settings → Pages → Source set to
+**GitHub Actions**, once; after that there is nothing to do. Feature branches do
+not deploy — the page shows what is on `V3.0`, which is what gets flashed.
 
 Two things it reads, both already in the repo and both maintained upstream:
 
@@ -350,6 +366,7 @@ The combos and the sticky behaviour are the whole point, so test those:
 - Hyper still fires your window-manager chords.
 - `&caps_word` at position 39: tap, type `const`, press space → `CONST `.
 - The Mod layer still reaches `&bootloader`. You need it to reflash.
+- Mod + `Q` locks the screen.
 
 ## Keeping up with upstream
 
