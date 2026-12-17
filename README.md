@@ -7,8 +7,9 @@ for its reference tables — layer indicator colours, NKRO, battery reporting,
 key positions.
 
 - `config/adv360.keymap` — the layout. The only file worth editing.
-- `keymap.html` — visual layer map. Open it in a browser; no server, no build.
-- `tools/keymap-page.py` — regenerates `keymap.html` from the keymap.
+- [Layer map](https://ben-gibson.github.io/kinesis/) — every layer, drawn on the
+  board. Built from the keymap on each push to `V3.0`.
+- `tools/keymap-page.py` — renders that page locally as `keymap.html`.
 
 ## Why this exists rather than Clique
 
@@ -201,25 +202,24 @@ to live.
 
 ## The layer map page
 
-`keymap.html` draws all five layers on a board you can click through. Open it
-straight off disk — one file, no libraries, no build step — or at
-**https://ben-gibson.github.io/kinesis/**, which needs no checkout at all. Hovering a key shows
-the raw binding behind it. `⌘P` gives one layer per A4 page.
+**https://ben-gibson.github.io/kinesis/** draws all five layers on a board you
+can click through. Hovering a key shows the raw binding behind it. `⌘P` gives
+one layer per A4 page.
 
-It is generated, not hand-written, so it cannot drift from the layout:
+It is published by `.github/workflows/pages.yml` on every push to `V3.0` that
+touches the keymap, `info.json` or `tools/`, which renders the page fresh each
+time, so it cannot drift from the layout. It needs Settings → Pages → Source set
+to **GitHub Actions**, once; after that there is nothing to do. Feature branches
+do not deploy — the page shows what is on `V3.0`, which is what gets flashed.
+
+To see a branch before merging, or to look offline, render it locally:
 
 ```sh
-./tools/keymap-page.py
+./tools/keymap-page.py      # writes keymap.html; open it straight off disk
 ```
 
-Run it after editing `config/adv360.keymap` and commit what changes.
-
-The hosted copy is published by `.github/workflows/pages.yml` on every push to
-`V3.0` that touches the keymap, `info.json` or `tools/`. It runs the generator
-itself rather than serving the committed file, so the hosted page is right even
-if the local regenerate was forgotten. It needs Settings → Pages → Source set to
-**GitHub Actions**, once; after that there is nothing to do. Feature branches do
-not deploy — the page shows what is on `V3.0`, which is what gets flashed.
+One file, no libraries, no server. `keymap.html` is gitignored — it is a build
+output, and the hosted copy is the one to share.
 
 Two things it reads, both already in the repo and both maintained upstream:
 
