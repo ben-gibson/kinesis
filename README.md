@@ -48,7 +48,7 @@ docs — the docs describe mainline.
 | 0 | Base | off | brackets on combos, sticky mods, one route each to Tab/Esc/Cmd |
 | 1 | Kp | white | stock Kinesis keypad, untouched |
 | 2 | Fn | blue | F1–F12, plus media and brightness |
-| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight — plus Lock |
+| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight — plus lock screen on `Q` |
 | 4 | Nav | red | word and line motions |
 
 Indicator is the colour the board's own layer LED shows, which is the only
@@ -177,14 +177,6 @@ still pass through.
 column; the nav key was moved down to the home row on 2026-09-12, swapping with
 the duplicate Esc, on the principle that a key you *hold* belongs on the home row
 and a key you *tap* can afford the reach. Swap them back to revert.
-
-### Lock
-
-Mod + `Q` sends ⌃⌘Q, which is macOS **Lock Screen** — not sleep; real sleep is
-⌥⌘⏏. Mod is held on the right half and `Q` is on the left, so it takes both
-hands and cannot fire mid-typing, and `Q` is the same letter as the shortcut, so
-there is nothing new to remember. It lives on Mod because Mod is already where
-the keys you never want to hit by accident are.
 
 ### The repeat key
 
