@@ -3,3 +3,6 @@
 # Python bytecode from tools/
 __pycache__/
 *.pyc
+
+# Rendered layer map; built by tools/keymap-page.py, hosted on GitHub Pages
+/keymap.html

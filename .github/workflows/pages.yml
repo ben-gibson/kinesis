@@ -1,0 +1,50 @@
+# Publishes the layer map to GitHub Pages, so it can be opened without a local
+# checkout. keymap.html is a build output and is not committed; it is rendered
+# from the keymap here on every deploy, so the hosted copy cannot drift.
+#
+# One-time setup: Settings -> Pages -> Build and deployment -> Source:
+# "GitHub Actions". Only the default branch (V3.0) deploys.
+
+name: Pages
+
+on:
+  push:
+    branches: [V3.0]
+    paths:
+      - config/adv360.keymap
+      - config/info.json
+      - tools/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy layer map
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render keymap.html
+        run: python3 tools/keymap-page.py
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp keymap.html _site/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

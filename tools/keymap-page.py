@@ -60,9 +60,9 @@ LAYER_META = [
               "down/up; u/i is brightness, the same two fingers one row up; "
               "h/l is previous/next; Space is play/pause."},
     {"name": "Mod", "accent": "--l3", "led": "green",
-     "blurb": "Bluetooth profiles, bootloader, battery and backlight. Held "
-              "from the key above 6. This is how you get back into the "
-              "bootloader to reflash."},
+     "blurb": "Bluetooth profiles, bootloader, battery and backlight, plus "
+              "Lock on Q (⌃⌘Q). Held from the key above 6. This is how you "
+              "get back into the bootloader to reflash."},
     {"name": "Nav", "accent": "--l4", "led": "red",
      "blurb": "Word and line motions, held with the left index from the inner "
               "column beside G so the whole right hand is free. Left two go "
@@ -99,6 +99,12 @@ LEGEND = {
 }
 for _n in range(10):
     LEGEND["KP_N%d" % _n] = str(_n)
+
+# Chords that are a named OS action rather than a key, where the glyphs alone
+# would not say what pressing it does: (legend, hover title).
+NAMED_CHORDS = {
+    "LC(LG(Q))": ("Lock", "&kp LC(LG(Q))  —  ⌃⌘Q, macOS Lock Screen"),
+}
 
 # Modifier functions, for things like LS(LC(LA(LGUI))).
 MOD_FN = {
@@ -305,6 +311,11 @@ def render_binding(binding):
         return cell
 
     name = behaviour[1:]
+
+    if name == "kp" and params and params[0] in NAMED_CHORDS:
+        cell["lg"], cell["title"] = NAMED_CHORDS[params[0]]
+        cell["kind"] = "sys"
+        return cell
 
     if name == "kp" and params:
         cell["lg"] = keycode_legend(params[0])

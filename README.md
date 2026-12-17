@@ -7,8 +7,9 @@ for its reference tables — layer indicator colours, NKRO, battery reporting,
 key positions.
 
 - `config/adv360.keymap` — the layout. The only file worth editing.
-- `keymap.html` — visual layer map. Open it in a browser; no server, no build.
-- `tools/keymap-page.py` — regenerates `keymap.html` from the keymap.
+- [Layer map](https://ben-gibson.github.io/kinesis/) — every layer, drawn on the
+  board. Built from the keymap on each push to `V3.0`.
+- `tools/keymap-page.py` — renders that page locally as `keymap.html`.
 
 ## Why this exists rather than Clique
 
@@ -47,7 +48,7 @@ docs — the docs describe mainline.
 | 0 | Base | off | brackets on combos, sticky mods, one route each to Tab/Esc/Cmd |
 | 1 | Kp | white | stock Kinesis keypad, untouched |
 | 2 | Fn | blue | F1–F12, plus media and brightness |
-| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight |
+| 3 | Mod | green | stock — Bluetooth, bootloader, battery, backlight — plus lock screen on `Q` |
 | 4 | Nav | red | word and line motions |
 
 Indicator is the colour the board's own layer LED shows, which is the only
@@ -193,17 +194,24 @@ to live.
 
 ## The layer map page
 
-`keymap.html` draws all four layers on a board you can click through. Open it
-straight off disk — one file, no libraries, no build step. Hovering a key shows
-the raw binding behind it. `⌘P` gives one layer per A4 page.
+**https://ben-gibson.github.io/kinesis/** draws all five layers on a board you
+can click through. Hovering a key shows the raw binding behind it. `⌘P` gives
+one layer per A4 page.
 
-It is generated, not hand-written, so it cannot drift from the layout:
+It is published by `.github/workflows/pages.yml` on every push to `V3.0` that
+touches the keymap, `info.json` or `tools/`, which renders the page fresh each
+time, so it cannot drift from the layout. It needs Settings → Pages → Source set
+to **GitHub Actions**, once; after that there is nothing to do. Feature branches
+do not deploy — the page shows what is on `V3.0`, which is what gets flashed.
+
+To see a branch before merging, or to look offline, render it locally:
 
 ```sh
-./tools/keymap-page.py
+./tools/keymap-page.py      # writes keymap.html; open it straight off disk
 ```
 
-Run it after editing `config/adv360.keymap` and commit what changes.
+One file, no libraries, no server. `keymap.html` is gitignored — it is a build
+output, and the hosted copy is the one to share.
 
 Two things it reads, both already in the repo and both maintained upstream:
 
@@ -350,6 +358,7 @@ The combos and the sticky behaviour are the whole point, so test those:
 - Hyper still fires your window-manager chords.
 - `&caps_word` at position 39: tap, type `const`, press space → `CONST `.
 - The Mod layer still reaches `&bootloader`. You need it to reflash.
+- Mod + `Q` locks the screen.
 
 ## Keeping up with upstream
 
