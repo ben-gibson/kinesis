@@ -117,9 +117,21 @@ stock ones are blanked so the fingers have to take the new ones:
 | Esc | left pinky, position 28 | inner column beside `T`, position 20 |
 | Cmd | both upper thumb keys, positions 36 and 37 | sticky Cmd on the bottom row, position 64 |
 
-All four are `&none` rather than removed, so they are easy to put back one at a
-time if a habit refuses to form. The keypad layer still has the stock Tab and
-Esc, but nothing reaches it by accident.
+The two thumb keys are `&none`; the two pinky keys now carry `~` and `` ` ``
+(below), so an old Tab or Esc reflex types a stray character. The keypad layer
+still has the stock Tab and Esc, but nothing reaches it by accident.
+
+### Backtick and tilde
+
+| Key | Position | Sends |
+| --- | --- | --- |
+| Beside `Q` | 14 | `~`, no shift |
+| Beside `A` | 28 | `` ` `` |
+| Below `Z` | 61 | blank, was `` ` `` |
+
+`~` used to need left shift plus a bottom-row key on the same hand. These are
+keys rather than combos because a closing backtick comes straight after a
+letter, which is exactly when `require-prior-idle-ms` stops a combo firing.
 
 ### Media, on the Fn layer
 
@@ -170,8 +182,8 @@ That is the one worth having: `⇧⌘←` is awkward as a chord and trivial as a
 Zoom uses `,` and `.` because they are `<` and `>`.
 
 Alphas on this layer are `&none` rather than `&trans`, so a mistimed hold cannot
-dump letters into a document. Modifiers, thumbs, Tab/Esc and the base arrows all
-still pass through.
+dump letters into a document, and `~` and `` ` `` are blanked there for the same
+reason. Modifiers, thumbs, Esc and the base arrows all still pass through.
 
 **The key position is on trial.** All three left inner-column keys sit in one
 column; the nav key was moved down to the home row on 2026-09-12, swapping with
